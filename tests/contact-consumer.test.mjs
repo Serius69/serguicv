@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, access } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 
 const root = new URL('../', import.meta.url)
 const read = name => readFile(new URL(name, root), 'utf8')
 const retired = ['789', '39071'].join('')
-const views = ['onepage.blade.php', 'v2.blade.php', 'partials/hero.blade.php', 'partials/contact.blade.php']
+const views = ['onepage.blade.php', 'v2.blade.php', 'partials/hero.blade.php', 'partials/contact.blade.php', 'cv-unavailable.blade.php']
 
 test('all source contact callers and translations remove retired public contact without serializing phone', async () => {
   for (const view of views) {
@@ -71,4 +71,15 @@ test('real DOM integration fixture keeps Blade link classes/icons and uses accep
       await page.close()
     }
   } finally { await browser.close() }
+})
+
+test('retired PDF cannot be served directly and its controller offers an update state', async () => {
+  await assert.rejects(access(new URL('public/cv/CV_SergioTroche.pdf', root)), { code: 'ENOENT' })
+  await assert.rejects(access(new URL('public/cv/sergio-troche-cv.pdf', root)), { code: 'ENOENT' })
+  const controller = await read('app/Http/Controllers/PortfolioController.php')
+  const download = controller.slice(controller.indexOf('public function downloadCv'))
+  assert.doesNotMatch(download, /response\(\)->download|pf_cv_downloads/)
+  const view = await read('resources/views/cv-unavailable.blade.php')
+  assert.match(view, /CV en actualización/)
+  assert.match(view, /data-work-contact="whatsapp"/)
 })

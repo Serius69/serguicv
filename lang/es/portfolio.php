@@ -19,7 +19,7 @@ return [
     'nav_contact'     => 'Contacto',
     'nav_lang'        => 'EN',
     'nav_lang_url'    => '/en',
-    'nav_download_cv' => 'Descargar CV',
+    'nav_download_cv' => 'CV en actualización',
     'nav_open_menu'   => 'Abrir menú de navegación',
     'nav_label'       => 'Navegación principal',
 
@@ -34,7 +34,7 @@ return [
     'hero_email'          => 'Contacto comercial',
     'hero_location'       => 'La Paz, Bolivia · Disponible para remoto',
     'hero_cta_work'       => 'Ver Proyectos',
-    'hero_cta_cv'         => 'Descargar CV',
+    'hero_cta_cv'         => 'CV en actualización',
     'hero_tagline'        => 'Transformo datos en decisiones estratégicas — desde modelos predictivos de ML hasta dashboards de BI en tiempo real y sistemas de automatización financiera.',
 
     // ── Stats ──────────────────────────────────────────────────────────────

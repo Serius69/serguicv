@@ -137,15 +137,15 @@ class EndpointsTest extends TestCase
         $this->postJson('/project/../../etc/view')->assertNotFound();
     }
 
-    public function test_cv_download_returns_pdf_attachment(): void
+    public function test_cv_download_shows_update_state_without_serving_retired_pdf(): void
     {
         $res = $this->get('/cv/download');
 
-        $res->assertOk();
-        $this->assertStringContainsString(
-            'Sergio-Troche-CV.pdf',
-            $res->headers->get('Content-Disposition', '')
-        );
+        $res->assertStatus(503)->assertSee('CV en actualización');
+        $this->assertNull($res->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('no-store', $res->headers->get('Cache-Control', ''));
+        $this->assertFileDoesNotExist(public_path('cv/CV_SergioTroche.pdf'));
+        $this->get('/cv/CV_SergioTroche.pdf')->assertNotFound();
     }
 
     public function test_status_html_renders_for_browsers(): void

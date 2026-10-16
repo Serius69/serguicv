@@ -265,21 +265,10 @@ class PortfolioController extends Controller
         return response()->json(['slug' => $slug, 'count' => $count]);
     }
 
-    public function downloadCv(): \Symfony\Component\HttpFoundation\BinaryFileResponse
+    public function downloadCv(): \Illuminate\Http\Response
     {
-        try {
-            Redis::incr('pf_cv_downloads');
-        } catch (\Throwable $e) {
-            // Counter failure is non-fatal
-        }
-
-        foreach (['CV_SergioTroche.pdf', 'sergio-troche-cv.pdf'] as $filename) {
-            $path = public_path("cv/{$filename}");
-            if (file_exists($path)) {
-                return response()->download($path, 'Sergio-Troche-CV.pdf');
-            }
-        }
-
-        abort(404, 'CV not found');
+        // D148: the previous PDF is held privately until its contacts are sanitized.
+        return response()->view('cv-unavailable', [], 503)
+            ->header('Cache-Control', 'no-store');
     }
 }

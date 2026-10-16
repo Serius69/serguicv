@@ -182,7 +182,7 @@
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" id="theme" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">◐</button>
-      <a class="btn btn-ghost" href="{{ route('cv.download') }}">↓ CV</a>
+      <a class="btn btn-ghost" href="{{ route('cv.download') }}">CV en actualización</a>
       <a class="btn btn-solid" href="#contacto">Contactar</a>
     </div>
   </div>
@@ -200,7 +200,7 @@
       <span class="otw rv"><span class="pulse" aria-hidden="true"></span>Disponible para remoto · Data Science · AI Engineering</span>
       <div class="actions rv">
         <a class="btn btn-solid" data-work-contact="tel">Contacto comercial</a>
-        <a class="btn btn-ghost" href="{{ route('cv.download') }}">↓ Descargar CV (PDF)</a>
+        <a class="btn btn-ghost" href="{{ route('cv.download') }}">CV en actualización</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/sergio-denis-troche-mayta" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href="https://github.com/Serius69" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
@@ -328,7 +328,7 @@
       <h2 class="rv">Hablemos de tu próximo problema con datos.</h2>
       <a class="mail rv" data-work-contact="tel"><span data-contact-number>Contacto comercial</span></a>
       <div class="clist rv">
-        <a class="btn btn-ghost" href="{{ route('cv.download') }}">↓ Descargar CV</a>
+        <a class="btn btn-ghost" href="{{ route('cv.download') }}">CV en actualización</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/sergio-denis-troche-mayta" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href="https://github.com/Serius69" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn btn-ghost" target="_blank" rel="noopener" data-work-contact="whatsapp">WhatsApp · <span data-contact-number>Contacto comercial</span> ↗</a>

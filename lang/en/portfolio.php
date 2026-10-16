@@ -19,7 +19,7 @@ return [
     'nav_contact'     => 'Contact',
     'nav_lang'        => 'ES',
     'nav_lang_url'    => '/',
-    'nav_download_cv' => 'Download CV',
+    'nav_download_cv' => 'CV update in progress',
     'nav_open_menu'   => 'Open navigation menu',
     'nav_label'       => 'Main navigation',
 
@@ -34,7 +34,7 @@ return [
     'hero_email'          => 'Contacto comercial',
     'hero_location'       => 'La Paz, Bolivia · Open to Remote',
     'hero_cta_work'       => 'View My Work',
-    'hero_cta_cv'         => 'Download CV',
+    'hero_cta_cv'         => 'CV update in progress',
     'hero_tagline'        => 'I turn raw data into strategic decisions — from ML prediction models to real-time BI dashboards and financial automation systems.',
 
     // ── Stats ──────────────────────────────────────────────────────────────

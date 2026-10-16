@@ -14,7 +14,7 @@
 
 Sergio Troche, Data Scientist & ML Engineer radicado en La Paz, Bolivia, necesitaba una presencia web profesional que no solo presentara su perfil técnico sino que también funcionara como punto de entrada unificado al ecosistema Kapitalya para reclutadores, clientes y colaboradores.
 
-El portfolio resuelve dos problemas simultáneos: (1) visibilidad profesional con CV descargable, galería filtrable de proyectos, gráfico radar de habilidades y formulario de contacto con rate limiting; y (2) observabilidad del ecosistema a través del endpoint `/status` que agrega el estado de health de todos los microservicios en tiempo real.
+El portfolio resuelve dos problemas simultáneos: (1) visibilidad profesional con estado de CV en actualización (D148), galería filtrable de proyectos, gráfico radar de habilidades y formulario de contacto con rate limiting; y (2) observabilidad del ecosistema a través del endpoint `/status` que agrega el estado de health de todos los microservicios en tiempo real.
 
 La integración con Tromay vía `TROMAY_INTERNAL_URL` permite mostrar un widget de tasas USD/BOB en vivo directamente en la página de inicio, demostrando la interconexión entre servicios del monorepo.
 
@@ -73,7 +73,7 @@ El contenedor corre Nginx y PHP-FPM juntos bajo Supervisor. OPcache habilitado c
 | `GET` | `/status` | Agregador de health de todos los microservicios |
 | `GET` | `/health` | Health check del propio contenedor |
 | `GET` | `/sitemap.xml` | Sitemap XML (SEO) |
-| `GET` | `/cv/download` | Descarga PDF del CV (throttle 10 req/min) |
+| `GET` | `/cv/download` | CV en actualización: HTTP 503 sin adjunto, contacto comercial (throttle 10 req/min conservado) |
 | `POST` | `/project/{slug}/view` | Analytics de vistas de proyectos |
 | `POST` | `/leads` | Captura de leads (throttle 10/5 min) |
 
