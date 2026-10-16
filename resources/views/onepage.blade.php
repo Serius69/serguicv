@@ -60,8 +60,8 @@
       <p class="hero-tagline">{{ __('portfolio.hero_tagline') }}</p>
       <div class="hero-meta">
         <span><i class="fa-solid fa-location-dot"></i> {{ __('portfolio.hero_location') }}</span>
-        <span><i class="fa-solid fa-envelope"></i> {{ __('portfolio.hero_email') }}</span>
-        <span><i class="fa-brands fa-whatsapp"></i> {{ __('portfolio.hero_phone') }}</span>
+        <a data-work-contact="tel"><i class="fa-solid fa-phone" aria-hidden="true"></i><span data-contact-number>Contacto comercial</span></a>
+        <a data-work-contact="whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
       </div>
       <div class="hero-cta">
         <a href="#projects" class="btn btn-primary">{{ __('portfolio.hero_cta_work') }}</a>
@@ -250,8 +250,8 @@
       <p class="section-sub">{{ __('portfolio.contact_subtitle') }}</p>
     </div>
     <div class="contact-methods reveal" style="max-width:520px">
-      <a href="mailto:{{ __('portfolio.hero_email') }}"><i class="fa-solid fa-envelope"></i> <span>{{ __('portfolio.hero_email') }}</span></a>
-      <a href="https://wa.me/59178939071" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span>{{ __('portfolio.hero_phone') }}</span></a>
+      <a data-work-contact="tel"><i class="fa-solid fa-phone"></i> <span data-contact-number>Contacto comercial</span></a>
+      <a target="_blank" rel="noopener" data-work-contact="whatsapp"><i class="fa-brands fa-whatsapp"></i> <span data-contact-number>Contacto comercial</span></a>
       <a href="https://github.com/Serius69" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> <span>github.com/Serius69</span></a>
       <a href="#"><i class="fa-solid fa-location-dot"></i> <span>{{ __('portfolio.contact_location_v') }}</span></a>
     </div>
@@ -265,10 +265,13 @@
   <div class="wrap">
     <span>{{ __('portfolio.footer_copy') }}</span>
     <span>Sergio · Data Scientist · AI &amp; Digital Transformation</span>
+    <a data-work-contact="tel"><span data-contact-number>Contacto comercial</span></a>
+    <a data-work-contact="whatsapp">WhatsApp</a>
+    <noscript>El contacto comercial por teléfono y WhatsApp requiere JavaScript.</noscript>
   </div>
 </footer>
 
-<a href="https://wa.me/59178939071" class="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a class="wa-fab" target="_blank" rel="noopener" aria-label="WhatsApp" data-work-contact="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
 @endsection
 
 @push('scripts')

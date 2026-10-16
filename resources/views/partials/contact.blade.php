@@ -23,8 +23,8 @@
                     <p style="font-size:13px;opacity:0.85;margin-bottom:12px;line-height:1.6;">
                       Estoy disponible para proyectos de Data Science, Machine Learning y desarrollo de sistemas financieros.
                     </p>
-                    <a href="mailto:sergio.denis.troche.mayta@gmail.com" style="display:inline-block;background:var(--kap-gold,#f59e0b);color:#1a1f3a;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;text-decoration:none;">
-                      Enviar mensaje
+                    <a style="display:inline-block;background:var(--kap-gold,#f59e0b);color:#1a1f3a;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;text-decoration:none;" data-work-contact="tel">
+                      Llamar
                     </a>
                   </div>
 
@@ -35,17 +35,17 @@
 
                   <div class="contact-info email">
                     <p class="little-p info-title">{{ __('portfolio.contact_write') }}</p>
-                    <a href="mailto:sergio.denis.troche.mayta@gmail.com">
-                      sergio.denis.troche.mayta@gmail.com
+                    <a data-work-contact="tel">
+                      <span data-contact-number>Contacto comercial</span>
                     </a>
                   </div>
 
                   <div class="contact-info contact-info--wa">
                     <p class="little-p info-title">WhatsApp</p>
-                    <a href="https://wa.me/59178939071" target="_blank" rel="noopener"
-                       class="contact-wa-link">
+                    <a target="_blank" rel="noopener"
+                       class="contact-wa-link" data-work-contact="whatsapp">
                       <i class="fa-brands fa-whatsapp contact-wa-icon"></i>
-                      +591 78939071
+                      <span data-contact-number>Contacto comercial</span>
                     </a>
                   </div>
 
@@ -67,14 +67,14 @@
                          class="contact-social-btn btn-github">
                         <i class="fa-brands fa-github"></i> GitHub
                       </a>
-                      <a href="https://wa.me/59178939071"
+                      <a
                          target="_blank" rel="noopener"
-                         class="contact-social-btn btn-whatsapp">
+                         class="contact-social-btn btn-whatsapp" data-work-contact="whatsapp">
                         <i class="fa-brands fa-whatsapp"></i> WhatsApp
                       </a>
-                      <a href="mailto:sergio.denis.troche.mayta@gmail.com"
-                         class="contact-social-btn btn-email">
-                        <i class="fa-solid fa-at"></i> Email
+                      <a
+                         class="contact-social-btn btn-email" data-work-contact="tel">
+                        <i class="fa-solid fa-phone"></i> Llamar
                       </a>
                     </div>
                   </div>
@@ -97,8 +97,8 @@
                       <div class="alert-error" role="alert">
                         <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
                         {{ session('error') }}
-                        <a href="mailto:sergio.denis.troche.mayta@gmail.com" class="alert-error-link">
-                          sergio.denis.troche.mayta@gmail.com
+                        <a class="alert-error-link" data-work-contact="tel">
+                          <span data-contact-number>Contacto comercial</span>
                         </a>
                       </div>
                     @endif

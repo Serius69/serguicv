@@ -56,15 +56,15 @@
                       <span>{{ __('portfolio.hero_birth') }}</span>
                     </li>
                     <li class="col-xl-4 col-lg-6">
-                      <a target="_blank" href="https://wa.me/59178939071" rel="noopener">
+                      <a target="_blank" rel="noopener" data-work-contact="whatsapp">
                         <i class="fa-brands fa-whatsapp"></i>
-                        <span>{{ __('portfolio.hero_phone') }}</span>
+                        <span><span data-contact-number>Contacto comercial</span></span>
                       </a>
                     </li>
                     <li class="col-xl-4 col-lg-6">
-                      <a target="_blank" href="mailto:{{ __('portfolio.hero_email') }}" rel="noopener">
-                        <i class="fa-solid fa-at"></i>
-                        <span>{{ __('portfolio.hero_email') }}</span>
+                      <a target="_blank" rel="noopener" data-work-contact="tel">
+                        <i class="fa-solid fa-phone"></i>
+                        <span><span data-contact-number>Contacto comercial</span></span>
                       </a>
                     </li>
                     <li class="col-xl-4 col-lg-6">

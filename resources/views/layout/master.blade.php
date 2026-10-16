@@ -32,6 +32,7 @@
   {{-- Base de diseño Kapitalya (ex-Tromay) --}}
   <link rel="stylesheet" href="{{ asset('css/kapitalya-base.css') }}?v=20260722a">
 
+  @include('partials.commercial-contact-assets')
   @stack('head')
 </head>
 <body>

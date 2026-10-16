@@ -1,0 +1,12 @@
+a[data-work-contact] {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+a[data-work-contact]:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}

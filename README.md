@@ -236,4 +236,4 @@ El proyecto no implementa `hub_auth` (PHP/Laravel). El acceso desde el Hub es di
 
 **Sergio Troche** — Systems Engineer · MBA · MSc AI & Data Science (en progreso)  
 Analista de Datos Financieros @ Kapitalya · La Paz, Bolivia · Open to Remote  
-sergio.denis.troche.mayta@gmail.com · WhatsApp: +591 78939071
+Contacto comercial: +591 64012326 · WhatsApp: https://wa.me/59164012326 · tel:+59164012326

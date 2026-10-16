@@ -164,6 +164,7 @@
   @media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none;transition:none} }
   .previewbar{background:var(--accent-fill);color:#14161C;font-family:var(--mono);font-size:12.5px;text-align:center;padding:7px 12px;font-weight:600}
 </style>
+@include('partials.commercial-contact-assets')
 </head>
 <body>
 <div class="previewbar">Vista previa del rediseño · <a href="/" style="text-decoration:underline">volver al sitio actual</a></div>
@@ -198,7 +199,7 @@
       <p class="thesis rv">Del mercado cambiario boliviano a la simulación probabilística: construyo sistemas que pronostican, deciden y explican — desde modelos de scoring y series de tiempo hasta ERPs de casas de cambio en producción.</p>
       <span class="otw rv"><span class="pulse" aria-hidden="true"></span>Disponible para remoto · Data Science · AI Engineering</span>
       <div class="actions rv">
-        <a class="btn btn-solid" href="mailto:sergio.denis.troche.mayta@gmail.com">✉ Escríbeme</a>
+        <a class="btn btn-solid" data-work-contact="tel">Contacto comercial</a>
         <a class="btn btn-ghost" href="{{ route('cv.download') }}">↓ Descargar CV (PDF)</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/sergio-denis-troche-mayta" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href="https://github.com/Serius69" target="_blank" rel="noopener">GitHub ↗</a>
@@ -325,12 +326,12 @@
     <div class="wrap">
       <p class="eyebrow rv">Contacto</p>
       <h2 class="rv">Hablemos de tu próximo problema con datos.</h2>
-      <a class="mail rv" href="mailto:sergio.denis.troche.mayta@gmail.com">sergio.denis.troche.mayta@gmail.com</a>
+      <a class="mail rv" data-work-contact="tel"><span data-contact-number>Contacto comercial</span></a>
       <div class="clist rv">
         <a class="btn btn-ghost" href="{{ route('cv.download') }}">↓ Descargar CV</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/sergio-denis-troche-mayta" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href="https://github.com/Serius69" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn btn-ghost" href="https://wa.me/59178939071" target="_blank" rel="noopener">WhatsApp · +591 78939071 ↗</a>
+        <a class="btn btn-ghost" target="_blank" rel="noopener" data-work-contact="whatsapp">WhatsApp · <span data-contact-number>Contacto comercial</span> ↗</a>
         <a class="btn btn-ghost" href="https://kapitalya.com.bo" target="_blank" rel="noopener">Ecosistema Kapitalya ↗</a>
       </div>
     </div>
@@ -341,6 +342,9 @@
   <div class="wrap foot-in">
     <span>© <span id="yr"></span> Sergio Denis Troche Mayta — La Paz, Bolivia</span>
     <span>Rediseño · vista previa en /v2</span>
+    <a data-work-contact="tel"><span data-contact-number>Contacto comercial</span></a>
+    <a data-work-contact="whatsapp">WhatsApp</a>
+    <noscript>El contacto comercial por teléfono y WhatsApp requiere JavaScript.</noscript>
   </div>
 </footer>
 
