@@ -7,10 +7,12 @@ import { pathToFileURL } from 'node:url'
 const root = new URL('../', import.meta.url)
 const read = name => readFile(new URL(name, root), 'utf8')
 const retired = ['789', '39071'].join('')
-const views = ['onepage.blade.php', 'v2.blade.php', 'partials/hero.blade.php', 'partials/contact.blade.php', 'cv-unavailable.blade.php']
+const views = ['onepage.blade.php', 'v2.blade.php', 'partials/hero.blade.php', 'partials/contact.blade.php', 'cv-unavailable.blade.php', 'partials/wa-fab.blade.php']
+const selectedViews = process.env.CONTACT_CONSUMER_FRAGMENT ? views.filter(view => view === process.env.CONTACT_CONSUMER_FRAGMENT) : views
+assert.ok(selectedViews.length, 'Selected consumer fragment must exist in the caller list')
 
 test('all source contact callers and translations remove retired public contact without serializing phone', async () => {
-  for (const view of views) {
+  for (const view of selectedViews) {
     const source = await read('resources/views/' + view)
     assert.equal(source.includes(retired), false, view)
     assert.doesNotMatch(source, /mailto:|64012326/)
@@ -37,7 +39,7 @@ test('real DOM integration fixture keeps Blade link classes/icons and uses accep
   const { chromium } = require('playwright')
   const browser = await chromium.launch({ channel: 'msedge', headless: true })
   try {
-    for (const view of views) {
+    for (const view of selectedViews) {
       const source = await read('resources/views/' + view)
       const anchors = [...source.matchAll(/<a\b[^>]*data-work-contact[^>]*>[\s\S]*?<\/a>/g)].map(x => x[0]).join('')
       assert.ok(anchors, `Real caller anchors required: ${view}`)
