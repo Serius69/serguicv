@@ -10,24 +10,27 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  PHP_VERSION: "8.2"
-
 # ─────────────────────────────────────────────────────────
 # JOB 1 — Audit de dependencias (sin DB necesaria)
 # ─────────────────────────────────────────────────────────
 jobs:
   audit:
     name: Dependency Audit
-    runs-on: ubuntu-latest
+    if: github.repository == 'Serius69/serguicv' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, prod2-ci, org]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    container:
+      image: serversideup/php:8.2-cli@sha256:e76a0fa58dcc3f06e25ca1b8de72b236277e90225496b533f754af3589c3ffd3
+      options: --user 0
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ env.PHP_VERSION }}
-          tools: composer:v2
+          persist-credentials: false
+
+      - name: Required PHP extensions (job container only)
+        run: install-php-extensions curl mbstring
 
       - name: Install dependencies
         run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
@@ -40,15 +43,21 @@ jobs:
         run: composer audit
         continue-on-error: true
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+  assets:
+    name: Static Assets and npm Audit
+    if: github.repository == 'Serius69/serguicv' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, prod2-ci, org]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    container:
+      image: node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+    steps:
+      - uses: actions/checkout@v4
         with:
-          node-version: "20"
-          cache: npm
-
+          persist-credentials: false
       - name: Static asset regressions
         run: npm run test:static-assets
-
       - name: npm audit
         run: npm audit --audit-level=high
 
@@ -57,17 +66,22 @@ jobs:
 # ─────────────────────────────────────────────────────────
   test:
     name: PHP Tests
-    runs-on: ubuntu-latest
-    needs: audit
+    if: github.repository == 'Serius69/serguicv' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, prod2-ci, org]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    container:
+      image: serversideup/php:8.2-cli@sha256:e76a0fa58dcc3f06e25ca1b8de72b236277e90225496b533f754af3589c3ffd3
+      options: --user 0
+    needs: [audit, assets]
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ env.PHP_VERSION }}
-          tools: composer:v2
-          coverage: none
+          persist-credentials: false
+
+      - name: Required PHP extensions (job container only)
+        run: install-php-extensions curl mbstring
 
       # Con dev-deps: php artisan test necesita phpunit/collision (son require-dev)
       - name: Install dependencies
