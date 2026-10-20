@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PHP_VERSION: "8.1"
+  PHP_VERSION: "8.2"
 
 # ─────────────────────────────────────────────────────────
 # JOB 1 — Audit de dependencias (sin DB necesaria)
@@ -45,6 +45,9 @@ jobs:
         with:
           node-version: "20"
           cache: npm
+
+      - name: Static asset regressions
+        run: npm run test:static-assets
 
       - name: npm audit
         run: npm audit --audit-level=high
