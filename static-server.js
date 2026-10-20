@@ -37,8 +37,15 @@ const MIME = {
 };
 
 http.createServer((req, res) => {
-  // Strip query string
-  const urlPath   = req.url.split('?')[0];
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent(req.url.split('?')[0]);
+    if (urlPath.includes('\0')) throw new URIError('Null byte in path');
+  } catch {
+    res.writeHead(400);
+    res.end('Bad request');
+    return;
+  }
   const filePath  = path.normalize(path.join(PUBLIC_DIR, urlPath));
 
   // Security: block path traversal
