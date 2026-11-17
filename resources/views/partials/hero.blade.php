@@ -10,8 +10,8 @@
                 {{-- Profile Photo --}}
                 <div class="col-xl-3 col-lg-4 col-md-6 profile-pic">
                   <div class="image clip-animation from-left"
-                       style="background-image: url({{ asset('images/profile_formal.jpg') }});">
-                    <img src="{{ asset('images/profile_formal.jpg') }}" alt="Sergio Troche">
+                       style="background-image: url('/images/profile_formal.jpg');">
+                    <img src="/images/profile_formal.jpg" alt="Sergio Troche">
                   </div>
                   <div class="social-links clip-animation">
                     <ul>
