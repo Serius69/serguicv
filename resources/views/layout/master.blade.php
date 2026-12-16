@@ -24,13 +24,13 @@
   <meta name="twitter:description" content="{{ __('portfolio.og_description') }}">
   <meta name="twitter:image" content="{{ asset('images/og-preview.jpg') }}">
 
-  <link rel="icon" href="{{ asset('favicon.ico') }}">
+  <link rel="icon" href="/favicon.ico">
   <link rel="canonical" href="{{ url()->current() }}">
 
   {{-- Íconos (Font Awesome, ya self-hosted) --}}
-  <link rel="stylesheet" href="{{ asset('icon-fonts/font-awesome/css/all.min.css') }}">
+  <link rel="stylesheet" href="/icon-fonts/font-awesome/css/all.min.css">
   {{-- Base de diseño Kapitalya (ex-Tromay) --}}
-  <link rel="stylesheet" href="{{ asset('css/kapitalya-base.css') }}?v=20260722a">
+  <link rel="stylesheet" href="/css/kapitalya-base.css?v=d90-20261009">
 
   @stack('head')
 </head>
